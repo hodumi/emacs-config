@@ -1045,13 +1045,51 @@ With argument, do this that many times."
      ("@ j" . open-junk-file)
      ("C-x j" . open-junk-file)
 
-     ;; @ iで、ibuffer
-     ("@ i" . ibuffer)
+     ;; @ lで、ibuffer
+     ("@ l" . ibuffer)
 
+     ("@ i" . consult-imenu)
+
+     ("@ }" . enlarge-window-horizontally)
+     ("@ {" . shrink-window-horizontally)
      )
     )
   )
 
+(leaf all-the-icons
+  :doc "A library for inserting Developer icons"
+  :req "emacs-24.3"
+  :tag "lisp" "convenient" "emacs>=24.3"
+  :url "https://github.com/domtronn/all-the-icons.el"
+  :added "2026-12-11"
+  :emacs>= 24.3
+  :ensure t
+  :config
+  (setq inhibit-compacting-font-caches t)
+)
+
+
+
+(leaf neotree
+  :doc "A tree plugin like NerdTree for Vim."
+  :req "cl-lib-0.5"
+  :url "https://github.com/jaypei/emacs-neotree"
+  :added "2026-12-11"
+  :ensure t
+
+  :bind (("<f8>" . neotree))
+  :config
+
+  (setq neo-smart-open t)
+  (setq neo-create-file-auto-open t)
+  (setq neo-theme (if (display-graphic-p) 'icons 'arrow))
+  (setq neo-window-fixed-size nil)
+  (add-hook 'neotree-mode-hook
+            #'(lambda ()
+		(display-line-numbers-mode -1)))
+)
+
+(setq imenu-list-position 'right) 
 
 
 ; ローカル設定ファイルを読み込み
