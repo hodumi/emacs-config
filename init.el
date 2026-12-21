@@ -691,6 +691,14 @@
   :mode ((("\\.csv\\'") . csv-mode))
   )
 
+(leaf python-mode
+  :doc "Edit, debug, develop, run Python programs"
+  :req "emacs-24"
+  :tag "oop" "languages" "python" "emacs>=24"
+  :url "https://gitlab.com/groups/python-mode-devs"
+  :added "2026-12-10"
+  :emacs>= 24
+  :ensure t)
 
 (leaf autoinsert
   :doc "automatic mode-dependent insertion of text into new files"
