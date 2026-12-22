@@ -1,4 +1,4 @@
-;;; -*- mode: emacs-lisp -*-
+;; -*- lexical-binding: t; -*-
 
 ;;; hodumi-theme.el --- Tango-dark-based custom theme for faces
 

@@ -1,4 +1,5 @@
-;;; -*- mode: emacs-lisp, leaf-tree -*-
+;; -*- lexical-binding: t; -*-
+
 
 
 (eval-and-compile
