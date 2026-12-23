@@ -544,6 +544,23 @@
     :config
     )
 
+  (leaf rg
+    :doc "A search tool based on ripgrep"
+    :req "emacs-28.1" "transient-0.9.2" "wgrep-2.1.10"
+    :tag "tools" "matching" "emacs>=28.1"
+    :url "https://github.com/dajva/rg.el"
+    :added "2026-12-23"
+    :emacs>= 28.1
+    :ensure t
+    ;:after wgrep
+    :bind (
+	   ("C-S-s" . consult-ripgrep)
+	   )
+    )
+
+
+
+
   (leaf company
     :doc "Modular text completion framework"
     :req "emacs-26.1" "posframe-1.5.1"
@@ -1018,6 +1035,9 @@ With argument, do this that many times."
 
      ;; @ p hで、helm-projectileを表示
      ("@ p h" . consult-projectile-switch-project)
+
+     ;; @ sで、プロジェクト全体の全文検索
+     ;("@ s" . consult-ripgrep)
 
 
      ;; @ 0で、window削除
